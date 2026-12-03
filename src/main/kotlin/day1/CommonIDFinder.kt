@@ -8,25 +8,25 @@ fun main() {
 
     //part1
     //737=7, 671=6, 120=6
-        val mapOfIDs = input.groupingBy { it }.eachCount()
+        val countDescending = input.groupingBy { it }.eachCount()
            .entries.sortedByDescending { it.value }
             .associate { it.key to it.value }
             .keys.take(3)
             .map { it.toInt() }
             .reduce { acc, i -> acc * i  }
 
-        println(mapOfIDs)
+        println(countDescending)
     //59343240
 
     //part2
-    val mapOfIDsleastCommon = input.groupingBy { it }.eachCount()
+    val countAsending = input.groupingBy { it }.eachCount()
         .entries.sortedBy { it.value }
         .associate { it.key to it.value }
         .keys.take(3)
         .map { it.toInt() }
         .reduce { acc, i -> acc * i  }
 
-        println(mapOfIDsleastCommon)
+        println(countAsending)
 
 
 
